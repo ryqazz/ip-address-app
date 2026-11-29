@@ -33,6 +33,8 @@ from datetime import datetime
 
 import requests
 
+from csv_export import save_csv
+
 # ---------------------------------------------------------------------------
 # Configuration - API endpoints (all free, no API key required)
 # ---------------------------------------------------------------------------
@@ -353,6 +355,7 @@ MENU = """
   4. Analyze an IP address (offline)
   5. Subnet calculator
   6. Save last result to a JSON file
+  7. Save last result to a CSV file
   0. Exit
 """
 
@@ -382,6 +385,11 @@ def interactive():
                 print(colorize(f"  Saved to {save_json(last_result)}", Color.GREEN))
             else:
                 print_error("Nothing to save yet - run another option first.")
+        elif choice == "7":
+            if last_result:
+                print(colorize(f"  Saved to {save_csv(last_result)}", Color.GREEN))
+            else:
+                print_error("Nothing to save yet - run another option first.")
         else:
             print_error("Invalid option. Please enter a number from the menu.")
 
@@ -391,6 +399,7 @@ def main(argv=None):
     parser.add_argument("--lookup", metavar="IP", help="look up one IP address and exit "
                         "(use 'me' for your own connection)")
     parser.add_argument("--json", action="store_true", help="print raw JSON instead of a table")
+    parser.add_argument("--csv", metavar="FILE", help="with --lookup, also save the result to a CSV file")
     parser.add_argument("--no-color", action="store_true", help="disable coloured output")
     args = parser.parse_args(argv)
 
@@ -414,6 +423,8 @@ def main(argv=None):
             print(json.dumps(data, indent=2))
         else:
             print_table(f"DETAILS FOR {data.get('ip')}", data)
+        if args.csv:
+            print(colorize(f"Saved to {save_csv(data, args.csv)}", Color.GREEN))
         return 0
 
     try:

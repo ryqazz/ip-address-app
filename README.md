@@ -16,6 +16,7 @@ about their current public IP addresses and any other IP address, using free pub
 | 4 | Offline address analysis: version, public/private/loopback/multicast, IPv4 class, binary form, IPv6 compressed/exploded, reverse-DNS name | Python `ipaddress` module |
 | 5 | Subnet calculator: network, mask, wildcard, broadcast, first/last usable host, host count | Python `ipaddress` module |
 | 6 | Export the last result to a timestamped JSON file | `json` module |
+| 7 | Export the last result to a timestamped CSV file (menu option 7, or `--lookup IP --csv FILE`) | `csv` module, in `csv_export.py` |
 | – | Automatic fallback API if `ipapi.co` is down or rate-limited | `ip-api.com` |
 | – | Coloured, boxed table output (disable with `--no-color`) | ANSI escape codes |
 | – | Command-line mode for scripting (`--lookup`, `--json`) | `argparse` |
@@ -36,6 +37,7 @@ pip install -r requirements.txt
 python ip_info.py                         # interactive menu
 python ip_info.py --lookup 8.8.8.8        # one lookup, formatted table
 python ip_info.py --lookup me --json      # your own details as raw JSON
+python ip_info.py --lookup 8.8.8.8 --csv out.csv   # table + CSV file
 python ip_info.py --no-color              # plain output (e.g. for Windows cmd)
 ```
 
@@ -60,7 +62,7 @@ Sample output:
 python -m unittest -v
 ```
 
-The 14 unit tests mock every network call, so they run without internet access.
+The unit tests mock every network call, so they run without internet access.
 
 ## Code structure (for teams continuing the project)
 

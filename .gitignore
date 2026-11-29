@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 ip_report_*.json
 .venv/
+ip_report_*.csv

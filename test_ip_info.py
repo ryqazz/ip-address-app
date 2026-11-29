@@ -2,6 +2,7 @@
 Unit tests for ip_info.py (run with: python -m unittest -v)
 Network calls are mocked, so the tests run without internet access.
 """
+import csv
 import json
 import os
 import tempfile
@@ -90,6 +91,15 @@ class TestOutput(unittest.TestCase):
             path = ip_info.save_json({"ip": "8.8.8.8"}, os.path.join(tmp, "r.json"))
             with open(path) as f:
                 self.assertEqual(json.load(f)["result"]["ip"], "8.8.8.8")
+
+    def test_cli_csv(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "out.csv")
+            with mock.patch.object(ip_info, "fetch_json", return_value=IPAPI_SAMPLE), \
+                 mock.patch("builtins.print"):
+                self.assertEqual(ip_info.main(["--lookup", "8.8.8.8", "--csv", out]), 0)
+            with open(out, newline="", encoding="utf-8") as f:
+                self.assertEqual(next(csv.DictReader(f))["asn"], "AS15169")
 
     def test_cli_json(self):
         with mock.patch.object(ip_info, "fetch_json", return_value=IPAPI_SAMPLE), \
